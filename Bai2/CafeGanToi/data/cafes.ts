@@ -2,7 +2,7 @@ import type { Cafe } from '../types';
 
 // Sample data (made up for teaching). lat/lng are around Cao Lanh so the map lesson has points nearby.
 export const CAFES: Cafe[] = [
-  { id: '1', name: 'Mây Coffee', address: '12 Đường Sen', rating: 4.6, price: '₫₫', tags: ['wifi', 'yên tĩnh'], lat: 10.4602, lng: 105.6331, desc: 'Quán nhỏ yên tĩnh, hợp ngồi học bài buổi sáng.', ratingCounts: [1, 2, 6, 20, 41] },
+  { id: '1', name: 'Hoa Sen Coffee', address: '12 Đường Sen', rating: 4.6, price: '₫₫', tags: ['wifi', 'yên tĩnh'], lat: 10.4602, lng: 105.6331, desc: 'Quán nhỏ yên tĩnh, hợp ngồi học bài buổi sáng.', ratingCounts: [1, 2, 6, 20, 41] },
   { id: '2', name: 'Góc Phố', address: '34 Đường Phố', rating: 4.2, price: '₫', tags: ['wifi', 'mở khuya'], lat: 10.4651, lng: 105.6389, desc: 'Mở đến khuya, nhạc nhẹ, nhiều ổ cắm.', ratingCounts: [2, 4, 12, 24, 28] },
   { id: '3', name: 'Mộc Cà Phê', address: '5 Hẻm Mộc', rating: 4.8, price: '₫₫₫', tags: ['yên tĩnh', 'sân vườn'], lat: 10.4558, lng: 105.6275, desc: 'Sân vườn rộng, cà phê rang xay tại chỗ.', ratingCounts: [0, 1, 3, 14, 52] },
   { id: '4', name: 'Nắng Sớm', address: '78 Đường Nắng', rating: 4.4, price: '₫₫', tags: ['sân vườn', 'wifi'], lat: 10.4620, lng: 105.6410, desc: 'Nhiều ánh sáng, bánh ngọt làm trong ngày.', ratingCounts: [1, 3, 9, 25, 32] },
