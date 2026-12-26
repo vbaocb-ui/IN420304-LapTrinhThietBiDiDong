@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import DetailScreen from '../screens/DetailScreen';
+import BookingScreen from '../screens/BookingScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import MapScreen from '../screens/MapScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -21,6 +22,7 @@ function ExploreStack() {
         component={DetailScreen}
         options={({ route }) => ({ title: route.params.cafe.name })}
       />
+      <Stack.Screen name="Booking" component={BookingScreen} options={{ title: 'Đặt bàn' }} />
     </Stack.Navigator>
   );
 }

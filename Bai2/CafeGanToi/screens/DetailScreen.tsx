@@ -6,7 +6,7 @@ import type { RootStackParamList } from '../types';
 
 type DetailProps = NativeStackScreenProps<RootStackParamList, 'Detail'>;
 
-export default function DetailScreen({ route }: DetailProps) {
+export default function DetailScreen({ route, navigation }: DetailProps) {
   // Read the param sent by navigation.navigate('Detail', { cafe })
   const { cafe } = route.params;
   const { isFavorite, toggle } = useFavorites();
@@ -25,8 +25,12 @@ export default function DetailScreen({ route }: DetailProps) {
         ))}
       </View>
 
-      <Pressable style={styles.btn} onPress={() => toggle(cafe.id)}>
-        <Text style={styles.btnText}>{liked ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}</Text>
+      <Pressable style={styles.btn} onPress={() => navigation.navigate('Booking', { cafe })}>
+        <Text style={styles.btnText}>Đặt bàn</Text>
+      </Pressable>
+
+      <Pressable style={[styles.btn, styles.btnGhost]} onPress={() => toggle(cafe.id)}>
+        <Text style={[styles.btnText, styles.btnGhostText]}>{liked ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}</Text>
       </Pressable>
     </ScrollView>
   );
@@ -43,4 +47,6 @@ const styles = StyleSheet.create({
   tagText: { color: colors.brand, fontWeight: '600' },
   btn: { marginTop: space.lg, padding: space.md, borderRadius: radius.card, backgroundColor: colors.brand, alignItems: 'center' },
   btnText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  btnGhost: { marginTop: space.sm, backgroundColor: '#e8f1ff' },
+  btnGhostText: { color: colors.brand },
 });
