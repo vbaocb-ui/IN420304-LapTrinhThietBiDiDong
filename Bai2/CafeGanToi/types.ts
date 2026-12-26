@@ -15,6 +15,19 @@ export interface Cafe {
   ratingCounts: number[];
 }
 
+// A table booking made on the booking screen
+export interface Booking {
+  id: string;
+  cafe: Cafe;
+  name: string;
+  phone: string;
+  guests: number;
+  // ISO date string
+  when: string;
+  note: string;
+  remind: boolean;
+}
+
 // A cafe plus its distance (km) from the user, once the location is known
 export interface CafeWithDistance extends Cafe {
   km?: number | null;
@@ -24,6 +37,7 @@ export interface CafeWithDistance extends Cafe {
 export type RootStackParamList = {
   Home: undefined;
   Detail: { cafe: Cafe };
+  Booking: { cafe: Cafe };
 };
 
 // Bottom tabs; the Explore tab holds the stack above
