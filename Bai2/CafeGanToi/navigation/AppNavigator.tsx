@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import DetailScreen from '../screens/DetailScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
+import MapScreen from '../screens/MapScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import type { RootStackParamList, TabParamList } from '../types';
 
@@ -33,6 +34,11 @@ export default function AppNavigator() {
         name="Explore"
         component={ExploreStack}
         options={{ title: 'Khám phá', headerShown: false, tabBarIcon: icon('🧭') }}
+      />
+      <Tab.Screen
+        name="Map"
+        component={MapScreen}
+        options={{ title: 'Bản đồ', headerShown: false, tabBarIcon: icon('📍') }}
       />
       <Tab.Screen
         name="Favorites"
