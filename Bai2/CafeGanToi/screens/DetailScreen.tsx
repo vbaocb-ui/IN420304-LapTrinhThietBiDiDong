@@ -1,5 +1,7 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import RatingChart from '../components/RatingChart';
 import { useFavorites } from '../context/FavoritesContext';
 import { colors, radius, space } from '../theme';
 import type { RootStackParamList } from '../types';
@@ -11,9 +13,22 @@ export default function DetailScreen({ route, navigation }: DetailProps) {
   const { cafe } = route.params;
   const { isFavorite, toggle } = useFavorites();
   const liked = isFavorite(cafe.id);
+  const [imageFailed, setImageFailed] = useState(false);
 
   return (
     <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.container}>
+      {/* Remote image with a fallback when offline */}
+      {imageFailed ? (
+        <View style={[styles.photo, styles.photoFallback]}><Text style={{ fontSize: 48 }}>☕</Text></View>
+      ) : (
+        <Image
+          source={{ uri: `https://picsum.photos/seed/cafe${cafe.id}/800/400` }}
+          style={styles.photo}
+          resizeMode="cover"
+          onError={() => setImageFailed(true)}
+        />
+      )}
+
       <Text style={styles.name}>{cafe.name}</Text>
       <Text style={styles.address}>{cafe.address}</Text>
       <Text style={styles.meta}>★ {cafe.rating} · {cafe.price}</Text>
@@ -24,6 +39,9 @@ export default function DetailScreen({ route, navigation }: DetailProps) {
           <View key={t} style={styles.tag}><Text style={styles.tagText}>{t}</Text></View>
         ))}
       </View>
+
+      <Text style={styles.section}>Đánh giá</Text>
+      <RatingChart counts={cafe.ratingCounts} />
 
       <Pressable style={styles.btn} onPress={() => navigation.navigate('Booking', { cafe })}>
         <Text style={styles.btnText}>Đặt bàn</Text>
@@ -38,6 +56,9 @@ export default function DetailScreen({ route, navigation }: DetailProps) {
 
 const styles = StyleSheet.create({
   container: { padding: space.lg, gap: space.sm },
+  photo: { width: '100%', height: 200, borderRadius: radius.card, marginBottom: space.sm },
+  photoFallback: { alignItems: 'center', justifyContent: 'center', backgroundColor: '#e8e8ed' },
+  section: { fontSize: 18, fontWeight: '700', color: colors.ink, marginTop: space.md },
   name: { fontSize: 30, fontWeight: '700', color: colors.ink },
   address: { fontSize: 16, color: colors.mute },
   meta: { fontSize: 16, color: colors.star, fontWeight: '600' },
