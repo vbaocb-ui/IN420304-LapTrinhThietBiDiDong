@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 interface FavoritesContextValue {
   ids: string[];
   toggle: (id: string) => void;
+  clear: () => void;
   isFavorite: (id: string) => boolean;
 }
 
@@ -17,7 +18,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     setIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
 
-  const value = { ids, toggle, isFavorite: (id: string) => ids.includes(id) };
+  const value = { ids, toggle, clear: () => setIds([]), isFavorite: (id: string) => ids.includes(id) };
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
 }
 
