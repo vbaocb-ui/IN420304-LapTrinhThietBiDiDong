@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import CafeCard from '../components/CafeCard';
 import { CAFES } from '../data/cafes';
@@ -9,8 +9,16 @@ import type { TabParamList } from '../types';
 type FavoritesProps = BottomTabScreenProps<TabParamList, 'Favorites'>;
 
 export default function FavoritesScreen({ navigation }: FavoritesProps) {
-  const { isFavorite, toggle } = useFavorites();
+  const { isFavorite, toggle, clear } = useFavorites();
   const favorites = CAFES.filter((c) => isFavorite(c.id));
+
+  // Native confirm dialog before a destructive action
+  function confirmClear() {
+    Alert.alert('Xóa tất cả?', 'Bạn sẽ bỏ yêu thích toàn bộ quán.', [
+      { text: 'Hủy', style: 'cancel' },
+      { text: 'Xóa', style: 'destructive', onPress: clear },
+    ]);
+  }
 
   return (
     <ScrollView
@@ -19,6 +27,11 @@ export default function FavoritesScreen({ navigation }: FavoritesProps) {
     >
       {favorites.length === 0 && (
         <Text style={styles.empty}>Chưa có quán nào. Bấm ♥ ở màn hình Khám phá nhé.</Text>
+      )}
+      {favorites.length > 0 && (
+        <Pressable onPress={confirmClear}>
+          <Text style={styles.clear}>Xóa tất cả</Text>
+        </Pressable>
       )}
       {favorites.map((cafe) => (
         <CafeCard
@@ -34,5 +47,6 @@ export default function FavoritesScreen({ navigation }: FavoritesProps) {
 }
 
 const styles = StyleSheet.create({
+  clear: { alignSelf: 'flex-end', color: colors.accent, fontWeight: '600' },
   empty: { textAlign: 'center', color: colors.mute, marginTop: 80, fontSize: 16 },
 });
